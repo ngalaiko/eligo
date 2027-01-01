@@ -32,15 +32,14 @@ $ pnpm dev
 
 local database will be created as [./app/database.dev.jsonl](./database.dev.jsonl).
 
-## deployment
+## CI and deployment
 
-the app is hosted on [fly.io][] and can be deployed by running
+Tangled runs the workspace build and app tests on branch pushes and pull requests.
+The GitHub mirror does not trigger a deployment.
 
-```sh
-fly deploy
-```
-
-from the root directory. it's is also automatically deployed for every new commit in master.
+To deploy to [fly.io][], manually run **Deploy to Fly.io** on `master` in
+GitHub Actions, or run `fly deploy` from the repository root. The Tangled
+Fly workflow stays inactive outside `.tangled/workflows/`.
 
 [sveltekit]: https://sveltekit.io/
 [fly.io]: https://fly.io/

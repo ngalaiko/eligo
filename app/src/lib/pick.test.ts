@@ -1,7 +1,7 @@
 import { test } from 'uvu';
 import { equal } from 'uvu/assert';
 import { getWeights } from './pick';
-import { Boost, Item, Pick } from './types';
+import type { Boost, Item, Pick } from '@eligo/protocol';
 
 let i = 0;
 

@@ -1,4 +1,4 @@
-import type { Pick, Item, Boost } from './types';
+import type { Boost, Item, Pick } from '@eligo/protocol';
 
 const boostMultiplier = 5;
 

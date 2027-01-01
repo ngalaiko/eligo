@@ -1,0 +1,14 @@
+when:
+  - event: manual
+    branch: master
+engine: microvm
+image: nixos
+dependencies: [flyctl]
+steps:
+  - name: Deploy to Fly.io
+    command: |
+      set -eu
+      unset GITHUB_MIRROR_KEY_B64
+      test "$TANGLED_REF" = refs/heads/master
+      : "${FLY_API_TOKEN:?Set the eligo-app deploy token in Spindle}"
+      flyctl deploy --remote-only
